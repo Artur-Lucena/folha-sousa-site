@@ -9,7 +9,10 @@ import { HeroTitle } from './components/HeroTitle';
 import { HeroVisual } from './components/HeroVisual';
 import { Pressable } from './components/Pressable';
 import { Reveal, Stagger, StaggerItem } from './components/Reveal';
-import { WHATSAPP_DISPLAY_NUMBER, WHATSAPP_INTERNATIONAL_NUMBER } from './lib/whatsapp';
+import { WhatsAppIcon } from './components/WhatsAppIcon';
+import {
+  WHATSAPP_DISPLAY_NUMBER, WHATSAPP_GENERIC_MESSAGE, WHATSAPP_INTERNATIONAL_NUMBER, WHATSAPP_JOURNEY, buildWhatsAppLink,
+} from './lib/whatsapp';
 import { headOffice, offices } from './lib/offices';
 import {
   BUSINESS_HOURS, CONTACT_EMAIL, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SOCIAL_LINKS,
@@ -120,6 +123,8 @@ const legalServiceData = {
   ],
 };
 
+const whatsappLink = buildWhatsAppLink(WHATSAPP_GENERIC_MESSAGE);
+
 export default function Home() {
   return (
     <>
@@ -139,7 +144,9 @@ export default function Home() {
             </p>
             <div className="hero-actions hero-enter" style={{ '--enter-delay': '.24s' } as CSSProperties}>
               <Pressable><a className="button button-gold" href="/agendar">Agendar consulta</a></Pressable>
-              <a className="text-link" href="#atuacao">Conheça nossa atuação <span aria-hidden="true">↘</span></a>
+              <a className="text-link text-link-whatsapp" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon size={18} /> Falar agora no WhatsApp<span className="sr-only"> (abre em nova aba)</span>
+              </a>
             </div>
             <ul className="hero-proof hero-enter" aria-label="Diferenciais" style={{ '--enter-delay': '.32s' } as CSSProperties}>
               <li>Atendimento nacional e internacional</li>
@@ -163,6 +170,36 @@ export default function Home() {
             <h2>Estratégia antes do conflito.<br />Presença quando ele acontece.</h2>
             <p>Oferecemos assessoria especializada, análise cuidadosa e soluções eficazes, unindo técnica, experiência, ética e transparência para orientar decisões seguras e sustentáveis.</p>
           </Reveal>
+        </section>
+
+        <section className="journey-section" id="atendimento" aria-labelledby="journey-heading">
+          <div className="journey-inner section-shell">
+            <div className="journey-intro">
+              <Reveal as="p" className="eyebrow">Como funciona o atendimento</Reveal>
+              <Reveal delay={0.1}>
+                <h2 id="journey-heading">Do agendamento à conversa com um advogado.</h2>
+                <p>Você marca pelo site e segue direto para o WhatsApp oficial do escritório, onde as primeiras dúvidas são respondidas na hora.</p>
+              </Reveal>
+            </div>
+            <Stagger as="ol" className="journey-steps" label="Etapas do atendimento">
+              {WHATSAPP_JOURNEY.map((step, index) => (
+                <StaggerItem as="li" key={step.title} hoverLift={false}>
+                  <span className="journey-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </StaggerItem>
+              ))}
+            </Stagger>
+            <Reveal className="journey-actions">
+              <Pressable><a className="button button-gold" href="/agendar">Agendar consulta</a></Pressable>
+              <Pressable>
+                <a className="button button-outline-light" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon size={18} /> Tirar dúvidas no WhatsApp<span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              </Pressable>
+              <p className="journey-note">O assistente virtual responde dúvidas gerais e não presta consultoria jurídica. Assuntos do seu caso são sempre tratados por um advogado.</p>
+            </Reveal>
+          </div>
         </section>
 
         <section className="practice-section" id="atuacao">

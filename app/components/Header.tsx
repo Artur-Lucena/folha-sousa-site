@@ -9,6 +9,7 @@ import { Pressable } from './Pressable';
 
 const links = [
   ['Atuação', '/#atuacao'],
+  ['Como funciona', '/#atendimento'],
   ['O escritório', '/#escritorio'],
   ['Equipe', '/#equipe'],
   ['Contato', '/#contato'],
@@ -82,7 +83,11 @@ export function Header() {
         <nav className="desktop-nav" aria-label="Navegação principal">
           {links.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
         </nav>
-        <Pressable><Link className="header-cta" href="/agendar">Agendar consulta</Link></Pressable>
+        <Pressable className="header-cta-wrap">
+          <Link className="header-cta" href="/agendar">
+            Agendar<span className="header-cta-long">{"\u00a0"}consulta</span>
+          </Link>
+        </Pressable>
         <details className="mobile-menu" ref={mobileMenu} onBlur={closeAfterFocusLeaves} onToggle={syncMobileMenuState}>
           <motion.summary aria-expanded="false" aria-controls="mobile-nav" whileTap={{ scale: 0.97 }}>
             <span>Menu</span>

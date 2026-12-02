@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion } from 'motion/react';
 import { useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import {
   areas, buildBookingUrl, consultationPrices, formats, getTodayInMaceio,
   periods, professionals, validateBooking, whatsappUrl,
@@ -26,6 +27,7 @@ export function BookingForm({ initialProfessional, initialArea, initialFormat, m
   const [errors, setErrors] = useState<BookingErrors>({});
   const [earliestDate, setEarliestDate] = useState(minDate);
   const [submitStatus, setSubmitStatus] = useState('');
+  const [preparedUrl, setPreparedUrl] = useState('');
 
   function refreshField(event: FormEvent<HTMLFormElement>) {
     const target = event.target;
@@ -38,7 +40,7 @@ export function BookingForm({ initialProfessional, initialArea, initialFormat, m
       const nextError = validateBooking(new FormData(event.currentTarget), today)[field];
       setErrors((current) => ({ ...current, [field]: nextError }));
     }
-    if (event.type === 'change') setSubmitStatus('');
+    if (event.type === 'change') { setSubmitStatus(''); setPreparedUrl(''); }
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -60,8 +62,10 @@ export function BookingForm({ initialProfessional, initialArea, initialFormat, m
       if (firstInvalid instanceof HTMLElement) firstInvalid.focus();
       return;
     }
+    const url = buildBookingUrl(data, today);
+    setPreparedUrl(url);
     setSubmitStatus('Abrindo o WhatsApp. Revise a mensagem e envie por lá para concluir.');
-    window.location.assign(buildBookingUrl(data, today));
+    window.location.assign(url);
   }
 
   function errorFor(field: BookingField) {
@@ -181,9 +185,15 @@ export function BookingForm({ initialProfessional, initialArea, initialFormat, m
               whileHover={ready ? { scale: 1.03 } : undefined}
               whileTap={ready ? { scale: 0.97 } : undefined}
               transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-            >Continuar no WhatsApp <span aria-hidden="true">↗</span></motion.button>
+            ><WhatsAppIcon size={18} /> Continuar no WhatsApp</motion.button>
           </div>
           <p className="submit-status" role="status" aria-atomic="true">{submitStatus}</p>
+          {preparedUrl && (
+            <div className="booking-handoff">
+              <p><strong>Seu pedido está pronto.</strong> Se o WhatsApp não abriu sozinho, toque no botão abaixo e envie a mensagem preparada. Nosso assistente virtual confirma o recebimento e a equipe retorna com data e horário.</p>
+              <a className="button button-gold" href={preparedUrl}><WhatsAppIcon size={18} /> Abrir o WhatsApp</a>
+            </div>
+          )}
           <p className="field-note">A consulta depende de confirmação da equipe. O site não realiza cobrança.</p>
         </div>
       </fieldset>

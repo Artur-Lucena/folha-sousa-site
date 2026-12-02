@@ -4,6 +4,7 @@ import { Fragment } from 'react';
 import { offices } from '../lib/offices';
 import { CONTACT_EMAIL, SITE_NAME, SOCIAL_LINKS } from '../lib/site';
 import { WHATSAPP_BASE_URL, buildWhatsAppLink, WHATSAPP_GENERIC_MESSAGE } from '../lib/whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Footer() {
   return (
@@ -52,9 +53,9 @@ export function Footer() {
         href={buildWhatsAppLink(WHATSAPP_GENERIC_MESSAGE)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Falar com o Fôlha & Sousa pelo WhatsApp"
       >
-        <span>WhatsApp</span><b aria-hidden="true">↗</b>
+        <b className="whatsapp-float-icon"><WhatsAppIcon size={22} /></b>
+        <span className="whatsapp-float-text"><small>Atendimento</small>Fale no WhatsApp<span className="sr-only"> com o Fôlha &amp; Sousa (abre em nova aba)</span></span>
       </a>
     </footer>
   );

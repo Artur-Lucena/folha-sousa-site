@@ -1,17 +1,25 @@
 import { verifyWebhookChallenge, parseIncomingText } from '../../../lib/whatsapp.ts';
+import { runChatbot } from './bot-runner.ts';
+import { readCloudApiConfig } from './cloud-api.ts';
+import { MemoryConversationStore } from './conversation-store.ts';
 import { readMetaNotification } from './payload.ts';
 import { authorizeWebhookPost } from './signature.ts';
 
 export const dynamic = 'force-dynamic';
 
+/** Estado das conversas do bot (memória do servidor; ver `conversation-store.ts`). */
+const conversationStore = new MemoryConversationStore();
+
 /**
- * Webhook do futuro chatbot de WhatsApp (Meta Cloud API).
+ * Webhook do chatbot de WhatsApp (Meta Cloud API).
  *
  * - GET: verificação do webhook (`hub.mode`, `hub.verify_token`, `hub.challenge`).
  * - POST: recepção de notificações. Exige a assinatura da Meta
  *   (`WHATSAPP_APP_SECRET`); só aceita POST sem assinatura com
- *   `WHATSAPP_ALLOW_UNSIGNED=true` (testes locais). Nesta fase apenas valida
- *   o formato e confirma o recebimento, sem armazenar dados nem chamar a Cloud API.
+ *   `WHATSAPP_ALLOW_UNSIGNED=true` (testes locais).
+ * - O assistente (roteiro em `chatbot.ts`) só responde com
+ *   `WHATSAPP_BOT_ENABLED=true` e as credenciais de envio configuradas.
+ *   Sem isso, o webhook só valida e confirma o recebimento.
  *
  * Nenhum segredo é lido do código: tudo vem de variáveis de ambiente.
  * Ver `docs/WHATSAPP-CHATBOT.md` e `.env.example`.
@@ -58,9 +66,22 @@ export async function POST(request: Request) {
   }
 
   // Envelope Meta: confirma toda notificação (mensagens e status) com 200.
-  // Nenhum dado é persistido nesta fase.
+  // Nenhum texto de mensagem é guardado.
   const notification = readMetaNotification(body);
   if (notification) {
+    const config = process.env.WHATSAPP_BOT_ENABLED === 'true' ? readCloudApiConfig(process.env) : null;
+    if (config) {
+      try {
+        await runChatbot(notification, {
+          store: conversationStore,
+          config,
+          log: (event, detail) => console.info(`[whatsapp-bot] ${event}`, detail),
+        });
+      } catch (error) {
+        // Falha do bot não pode virar erro para a Meta (ela reenviaria tudo).
+        console.error('[whatsapp-bot] falha ao processar', error instanceof Error ? error.message : 'erro');
+      }
+    }
     return Response.json({ received: true, messages: notification.messages.length, statuses: notification.statuses });
   }
 

@@ -74,3 +74,9 @@ Resposta esperada nesta fase: `{"received":true,"messages":1,"statuses":0}`. Not
 - Reutilizar `areas`, `consultationPrices`, `formats`, `periods` e `professionals` de `booking.ts` como botões interativos do bot.
 - Adicionar testes de contrato do payload Meta completo.
 - Definir mensagem de feriados e handoff humano com contexto mínimo.
+
+## Contrato site → chatbot (2026-12-02)
+
+- O formulário de `/agendar` gera uma mensagem que sempre começa com `WHATSAPP_BOOKING_OPENING` (em `app/lib/whatsapp.ts`), seguida das linhas `Área:`, `Consulta:`, `Profissional:`, `Formato:`, `Data preferida:`, `Período:`, `Nome:`, `Telefone:` e `E-mail:`. O bot deve reconhecer essa abertura e não repetir as perguntas já respondidas.
+- O botão flutuante e os links diretos usam `WHATSAPP_GENERIC_MESSAGE`: o bot deve abrir o menu inicial.
+- O site promete ao cliente (seção "Como funciona" e FAQ): o assistente responde dúvidas gerais (valores, horários, endereços, documentos, andamento do agendamento), não presta consultoria jurídica e encaminha assuntos do caso concreto para a equipe humana.

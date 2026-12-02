@@ -93,6 +93,18 @@ test.describe('página inicial', () => {
   });
 });
 
+test.describe('caminho até o WhatsApp', () => {
+  test('agendar e WhatsApp ficam a um toque em qualquer tela', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.site-header .header-cta')).toBeVisible();
+    await expect(page.locator('.whatsapp-float')).toHaveAttribute('href', /^https:\/\/wa\.me\/5582994104373\?text=/);
+    const journey = page.locator('#atendimento');
+    await expect(journey.locator('ol > li')).toHaveCount(3);
+    await expect(journey.getByRole('link', { name: /Tirar dúvidas no WhatsApp/ })).toHaveAttribute('href', /wa\.me\/5582994104373/);
+    await expect(journey.getByRole('link', { name: 'Agendar consulta' })).toHaveAttribute('href', '/agendar');
+  });
+});
+
 test.describe('sem JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

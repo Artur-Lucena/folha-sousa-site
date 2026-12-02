@@ -1,4 +1,4 @@
-import { WHATSAPP_BASE_URL } from '../lib/whatsapp.ts';
+import { WHATSAPP_BASE_URL, WHATSAPP_BOOKING_OPENING } from '../lib/whatsapp.ts';
 
 export const consultationPrices = {
   'Consulta sem análise documental': 'R$ 350,00',
@@ -92,7 +92,7 @@ export function buildBookingUrl(data: FormData, today = getTodayInMaceio()) {
   const consultation = readBookingField(data, 'consulta') as keyof typeof consultationPrices;
   const value = (field: BookingField) => readBookingField(data, field).replace(/\s+/g, ' ');
   const message = [
-    'Olá, gostaria de solicitar um agendamento com o Fôlha & Sousa Advogados.', '',
+    WHATSAPP_BOOKING_OPENING, '',
     `Área: ${value('area')}`, `Consulta: ${consultation} — ${consultationPrices[consultation]}`,
     `Profissional: ${value('profissional')}`, `Formato: ${value('formato')}`,
     `Data preferida: ${value('data').split('-').reverse().join('/')}`, `Período: ${value('periodo')}`, '',

@@ -22,6 +22,31 @@ export const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_INTERNATIONAL_NUMBER}
 export const WHATSAPP_GENERIC_MESSAGE =
   'Olá, gostaria de atendimento jurídico com o Fôlha & Sousa Advogados.';
 
+/**
+ * Primeira linha da mensagem gerada pelo formulário de /agendar.
+ * O chatbot do WhatsApp usa esta abertura para reconhecer que o cliente
+ * veio do site com os dados do agendamento já preenchidos (e não precisa
+ * perguntar tudo de novo). Mudou aqui? Ajuste também o roteamento do bot.
+ */
+export const WHATSAPP_BOOKING_OPENING =
+  'Olá, gostaria de solicitar um agendamento com o Fôlha & Sousa Advogados.';
+
+/** Como o site apresenta o atendimento no WhatsApp (assistente + equipe). */
+export const WHATSAPP_JOURNEY = [
+  {
+    title: 'Agende pelo site',
+    text: 'Escolha a área, o formato e a data de preferência. Leva menos de dois minutos.',
+  },
+  {
+    title: 'Continue no WhatsApp',
+    text: 'Nosso assistente virtual recebe o pedido e responde às dúvidas iniciais: valores, horários, endereços e documentos.',
+  },
+  {
+    title: 'Fale com um advogado',
+    text: 'Para o seu caso concreto, a conversa segue com a nossa equipe, com sigilo e atenção humana.',
+  },
+] as const;
+
 export function buildWhatsAppLink(message: string): string {
   const text = message.trim() || WHATSAPP_GENERIC_MESSAGE;
   return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(text)}`;

@@ -22,6 +22,10 @@ const sections: { title: string; paragraphs: string[] }[] = [
     paragraphs: ['Na página de agendamento, escolha a área, o formato e o profissional de preferência, indique uma data e informe seus dados de contato. Após o aceite dos termos, uma mensagem é preparada e você conclui o envio pelo WhatsApp oficial do escritório.'],
   },
   {
+    title: 'Quem responde no WhatsApp?',
+    paragraphs: ['Ao enviar a solicitação, você é atendido primeiro pelo assistente virtual do escritório, que responde dúvidas gerais (valores, horários, endereços, documentos e andamento do agendamento). O assistente não presta consultoria jurídica: quando o assunto envolve o seu caso, ele encaminha a conversa para a nossa equipe, que responde em horário comercial.'],
+  },
+  {
     title: 'O atendimento é presencial ou on-line?',
     paragraphs: ['Os dois. O atendimento presencial ocorre em Maceió/AL e Paulo Afonso/BA, mediante agendamento prévio. O atendimento on-line alcança todo o território nacional e clientes com interesses fora do país.'],
   },

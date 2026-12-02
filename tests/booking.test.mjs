@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { areas, buildBookingUrl, getDateError, getTodayInMaceio, resolveBookingPreferences, validateBooking } from '../app/agendar/booking.ts';
+import { WHATSAPP_BOOKING_OPENING } from '../app/lib/whatsapp.ts';
 
 function validData(overrides = {}) {
   const data = new FormData();
@@ -116,4 +117,10 @@ test('parâmetros ausentes ou não reconhecidos não inventam área, profissiona
   assert.deepEqual(resolveBookingPreferences({ area: '__proto__', profissional: 'outro', unidade: 'outra' }), defaults);
   assert.deepEqual(resolveBookingPreferences({ area: [], profissional: [], unidade: [] }), defaults);
   assert.equal(resolveBookingPreferences({ area: ['civil', 'tributario'] }).initialArea, 'Direito Civil e Direito das Sucessões');
+});
+
+test('mensagem do agendamento abre com a frase que o chatbot reconhece', () => {
+  const url = new URL(buildBookingUrl(validData(), '2026-09-09'));
+  const text = url.searchParams.get('text') ?? '';
+  assert.ok(text.startsWith(`${WHATSAPP_BOOKING_OPENING}\n`));
 });

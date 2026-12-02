@@ -68,6 +68,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .desktop-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 .header-cta { padding: 14px 20px; color: white; background: var(--ink); border-radius: var(--radius); font-family: var(--sans); font-size: var(--text-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: background-color .8s var(--ease-luxury); }
 .header-cta:hover { background: #343630; }
+.header-cta { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .mobile-menu { display: none; }
 
 /* Hero */
@@ -81,6 +82,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; margin-top: 42px; }
 .text-link { padding: 12px 0 7px; color: white; border-bottom: 1px solid rgba(255,255,255,.35); font-family: var(--sans); font-size: var(--text-label); transition: border-color .8s var(--ease-luxury), color .8s var(--ease-luxury); }
 .text-link span { margin-left: 10px; color: var(--gold-light); }
+.text-link-whatsapp { display: inline-flex; align-items: center; gap: 10px; }
+.text-link-whatsapp svg { color: var(--gold-light); flex: none; }
+.text-link:hover { color: var(--gold-light); border-color: var(--gold-light); }
+.button svg { flex: none; }
 .hero-proof { display: flex; flex-wrap: wrap; gap: 30px; margin: 0; padding: 52px 0 0; list-style: none; color: rgba(255,255,255,.52); font-size: var(--text-small); letter-spacing: .13em; text-transform: uppercase; }
 .hero-proof li + li { padding-left: 30px; border-left: 1px solid rgba(255,255,255,.2); }
 .hero-visual { position: relative; min-height: 670px; }
@@ -221,9 +226,37 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .footer-main a { max-width: 100%; overflow-wrap: anywhere; font-size: var(--text-label); line-height: 1.5; }
 .footer-main a:hover { color: white; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 30px; margin-top: 70px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.14); font-size: var(--text-small); letter-spacing: .07em; text-transform: uppercase; }
-.whatsapp-float { position: fixed; z-index: 45; right: 22px; bottom: 22px; display: flex; gap: 14px; align-items: center; min-height: 48px; padding: 0 10px 0 18px; color: white; background: #292b27; border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); box-shadow: 0 14px 35px rgba(23,24,22,.22); font-family: var(--sans); font-size: var(--text-small); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: transform .8s var(--ease-luxury), background-color .8s var(--ease-luxury); }
-.whatsapp-float b { display: grid; width: 28px; height: 28px; place-items: center; color: var(--ink); background: var(--gold-light); font-size: var(--text-label); }
-.whatsapp-float:hover { background: #3b3d38; transform: translateY(-3px); }
+.whatsapp-float { position: fixed; z-index: 45; right: 22px; bottom: 22px; display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 7px 20px 7px 7px; color: white; background: var(--ink); border: 1px solid rgba(210,177,120,.45); border-radius: 999px; box-shadow: 0 14px 35px rgba(23,24,22,.28); font-family: var(--sans); transition: transform .8s var(--ease-luxury), background-color .8s var(--ease-luxury), box-shadow .8s var(--ease-luxury); }
+.whatsapp-float-icon { position: relative; display: grid; width: 42px; height: 42px; place-items: center; color: var(--ink); background: var(--gold-light); border-radius: 50%; }
+.whatsapp-float-icon::after { content: ''; position: absolute; inset: -4px; border: 1px solid var(--gold-light); border-radius: 50%; opacity: 0; animation: whatsapp-ring 3.2s var(--ease-luxury) 2s infinite; }
+.whatsapp-float-text { display: flex; flex-direction: column; font-size: var(--text-label); font-weight: 700; letter-spacing: .04em; line-height: 1.25; }
+.whatsapp-float-text small { color: var(--gold-light); font-size: .6875rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.whatsapp-float:hover { background: #343630; box-shadow: 0 18px 40px rgba(23,24,22,.34); transform: translateY(-3px); }
+@keyframes whatsapp-ring { 0% { opacity: .7; transform: scale(.92); } 60%, 100% { opacity: 0; transform: scale(1.35); } }
+
+/* Como funciona — site → WhatsApp (assistente) → advogado */
+.journey-section { position: relative; overflow: hidden; color: white; background: var(--ink); }
+.journey-section::before { content: ''; position: absolute; top: -220px; right: -180px; width: 560px; height: 560px; border: 1px solid rgba(215,189,145,.14); border-radius: 50%; pointer-events: none; }
+.journey-inner { position: relative; padding-top: 120px; padding-bottom: 120px; }
+.journey-intro { display: grid; grid-template-columns: .68fr 1.32fr; gap: 7vw; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,.16); }
+.journey-intro .eyebrow { margin-top: 12px; color: var(--gold-light); }
+.journey-intro h2 { max-width: 860px; margin: 0; font: 400 clamp(42px,4.6vw,70px)/1.04 var(--serif); letter-spacing: -.045em; }
+.journey-intro div > p { max-width: 640px; margin: 28px 0 0; color: rgba(255,255,255,.72); font-size: 17px; line-height: 1.75; }
+.journey-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; padding: 0; list-style: none; counter-reset: journey; }
+.journey-steps li { position: relative; padding: 44px 38px 36px 0; border-right: 1px solid rgba(255,255,255,.16); }
+.journey-steps li + li { padding-left: 38px; }
+.journey-steps li:last-child { border-right: 0; }
+.journey-steps li:not(:last-child)::after { content: '→'; position: absolute; top: 40px; right: -11px; display: grid; width: 22px; height: 22px; place-items: center; color: var(--gold-light); background: var(--ink); font: 14px var(--sans); }
+.journey-number { display: block; margin-bottom: 26px; color: var(--gold-light); font: 400 2.75rem/1 var(--serif); letter-spacing: -.03em; }
+.journey-steps h3 { margin: 0 0 12px; font: 400 1.625rem/1.2 var(--serif); letter-spacing: -.02em; }
+.journey-steps p { max-width: 340px; margin: 0; color: rgba(255,255,255,.7); font: var(--text-body)/1.7 var(--sans); }
+.journey-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 44px; border-top: 1px solid rgba(255,255,255,.16); }
+.journey-note { flex: 1 1 320px; max-width: 520px; margin: 0 0 0 auto; color: rgba(255,255,255,.62); font: var(--text-label)/1.6 var(--sans); }
+
+/* Fallback do envio: o link continua disponível se o redirecionamento falhar. */
+.booking-handoff { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 12px; padding: 20px 22px; background: var(--paper-light); border: 1px solid var(--line); border-left: 2px solid var(--gold); border-radius: var(--radius); }
+.booking-handoff p { flex: 1 1 320px; margin: 0; color: var(--muted); font: var(--text-label)/1.6 var(--sans); }
+.booking-handoff strong { color: var(--ink); }
 
 /* Booking — compact introduction and a readable, single-flow form */
 .booking-page { background: var(--paper); }
@@ -324,7 +357,7 @@ main h1, main h2, main h3 { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 1050px) {
-  .site-header { grid-template-columns: 1fr auto; min-height: 76px; }
+  .site-header { grid-template-columns: 1fr auto auto; min-height: 76px; gap: 16px; }
   .desktop-nav { display: none; }
   .brand img { width: 170px; }
   .mobile-menu { position: relative; display: block; order: 3; }
@@ -335,7 +368,7 @@ main h1, main h2, main h3 { overflow-wrap: anywhere; }
   .mobile-menu nav { position: absolute; top: 46px; right: 0; width: 246px; display: flex; flex-direction: column; padding: 12px 16px; background: var(--paper-light); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 20px 40px rgba(28,29,27,.13); }
   .mobile-menu nav a { min-height: 46px; display: flex; align-items: center; padding: 0 8px; border-bottom: 1px solid var(--line); font-size: var(--text-label); }
   .mobile-menu nav a:last-child { border-bottom: 0; color: #765934; font-weight: 600; }
-  .header-cta { display: none; }
+  .header-cta { padding: 10px 16px; }
   .hero { min-height: 0; grid-template-columns: 1fr; }
   .hero-copy { min-height: 0; padding: 64px 30px 50px; }
   .hero-visual { min-height: 620px; }
@@ -355,7 +388,21 @@ main h1, main h2, main h3 { overflow-wrap: anywhere; }
 @media (max-width: 720px) {
   html { scroll-padding-top: 74px; }
   .site-header { padding: 0 18px; gap: 15px; }
-  .brand img { width: 148px; }
+  .brand img { width: 132px; }
+  .header-cta-long { display: none; }
+  .header-cta { padding: 10px 14px; font-size: var(--text-small); letter-spacing: .1em; }
+  .mobile-menu summary > span:first-child { font-size: var(--text-small); }
+  .journey-inner { padding-top: 84px; padding-bottom: 88px; }
+  .journey-intro { grid-template-columns: 1fr; gap: 16px; padding-bottom: 36px; }
+  .journey-intro h2 { font-size: 44px; }
+  .journey-steps { grid-template-columns: 1fr; }
+  .journey-steps li, .journey-steps li + li { padding: 30px 0 30px 64px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+  .journey-steps li:last-child { border-bottom: 0; }
+  .journey-steps li:not(:last-child)::after { content: none; }
+  .journey-number { position: absolute; top: 30px; left: 0; margin: 0; font-size: 2rem; }
+  .journey-actions { flex-direction: column; align-items: stretch; }
+  .journey-actions .button, .journey-actions > span { width: 100%; }
+  .journey-note { margin: 8px 0 0; }
   .section-shell { padding-inline: 22px; }
   .hero-copy { min-height: 0; padding: 48px 22px 42px; }
   .hero h1 { font-size: clamp(49px,14vw,66px); }
@@ -401,9 +448,9 @@ main h1, main h2, main h3 { overflow-wrap: anywhere; }
   .footer-main > div:last-child { grid-column: auto; }
   .footer-bottom { flex-direction: column; }
   .whatsapp-float { right: 14px; bottom: max(14px,env(safe-area-inset-bottom)); }
-  .whatsapp-float span { display: none; }
-  .whatsapp-float { min-height: 50px; padding: 0 10px; }
-  .whatsapp-float b { width: 30px; height: 30px; }
+  .whatsapp-float { min-height: 52px; padding: 5px 16px 5px 5px; gap: 10px; }
+  .whatsapp-float-icon { width: 40px; height: 40px; }
+  .whatsapp-float-text small { display: none; }
   .legal-hero { padding: 56px 24px; }
   .booking-hero { grid-template-columns: 1fr; gap: 28px; padding: 36px 22px; }
   .legal-hero h1 { font-size: clamp(2.5rem,8vw,3.625rem); }
@@ -445,6 +492,7 @@ main h1, main h2, main h3 { overflow-wrap: anywhere; }
   .hero-enter, .hero-word > span, .hero-visual { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
   .ticker-track { animation: none; }
+  .whatsapp-float-icon::after { animation: none; }
 }
 
 @media print {

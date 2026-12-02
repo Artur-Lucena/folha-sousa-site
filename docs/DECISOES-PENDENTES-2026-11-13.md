@@ -13,7 +13,7 @@ Bloqueiam a publicação: itens 2, 3 e 5.
 | 5 | Publicidade (OAB) e textos legais | Revisão jurídica | Textos em `app/page.tsx` e páginas legais |
 | 6 | Dados institucionais | Conferência pela equipe | `app/lib/site.ts`, `offices.ts`, `whatsapp.ts`, `booking.ts` |
 | 7 | Perfil no Google | Um por unidade, dados idênticos | Nenhum |
-| 8 | Chatbot do WhatsApp | Adiar | `docs/WHATSAPP-CHATBOT.md` |
+| 8 | Chatbot do WhatsApp | Decidido em 02/12/2026: fazer, no mesmo número, via parceiro Meta | `docs/WHATSAPP-CHATBOT.md` |
 
 ## Mapa de redirecionamentos proposto (item 2)
 

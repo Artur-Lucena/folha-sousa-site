@@ -129,7 +129,7 @@ test('envelope Meta só com status é reconhecido (a Meta exige 200)', () => {
     object: 'whatsapp_business_account',
     entry: [{ changes: [{ value: { statuses: [{ status: 'delivered' }, { status: 'read' }] } }] }],
   });
-  assert.deepEqual(notification, { messages: [], statuses: 2 });
+  assert.deepEqual(notification, { messages: [], inbound: [], humanReplies: [], statuses: 2 });
 });
 
 test('envelope Meta lê todas as mensagens de texto e ignora as demais', () => {
@@ -142,18 +142,18 @@ test('envelope Meta lê todas as mensagens de texto e ignora as demais', () => {
       { changes: [{ value: { messages: [{ from: '5582999990002', text: { body: 'Valores' } }] } }] },
     ],
   });
-  assert.deepEqual(notification, {
-    messages: [
-      { from: '5582999990000', text: 'Agendar', messageId: 'wamid.1' },
-      { from: '5582999990002', text: 'Valores', messageId: undefined },
-    ],
-    statuses: 0,
-  });
+  assert.deepEqual(notification.messages, [
+    { from: '5582999990000', text: 'Agendar', messageId: 'wamid.1' },
+    { from: '5582999990002', text: 'Valores', messageId: undefined },
+  ]);
+  assert.equal(notification.statuses, 0);
+  // A imagem não é texto, mas chega ao bot como mídia.
+  assert.equal(notification.inbound.length, 3);
 });
 
 test('corpos que não são envelope Meta retornam null', () => {
   assert.equal(readMetaNotification(null), null);
   assert.equal(readMetaNotification({ foo: 1 }), null);
   assert.equal(readMetaNotification({ entry: 'x' }), null);
-  assert.deepEqual(readMetaNotification({ entry: [null, { changes: [1] }] }), { messages: [], statuses: 0 });
+  assert.deepEqual(readMetaNotification({ entry: [null, { changes: [1] }] }), { messages: [], inbound: [], humanReplies: [], statuses: 0 });
 });
